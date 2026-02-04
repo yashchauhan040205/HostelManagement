@@ -53,6 +53,7 @@ class _HostelAdminAppState extends State<HostelAdminApp> {
 
     return MaterialApp(
       title: 'Hostel Room Allocation – Admin Panel',
+      debugShowCheckedModeBanner: false,
       theme: baseTheme.copyWith(
         appBarTheme: baseTheme.appBarTheme.copyWith(centerTitle: true),
       ),

@@ -120,6 +120,34 @@ class HostelRepository extends ChangeNotifier {
     }
   }
 
+  Future<bool> register({
+    required String username,
+    required String password,
+  }) async {
+    try {
+      String email = username.trim();
+      if (!email.contains('@')) {
+        email = '$email@admin.hostel.local';
+      }
+
+      final userCredential = await _auth.createUserWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
+
+      if (userCredential.user != null) {
+        _adminLoggedIn = true;
+        await _prefs?.setBool(_kAdminLoggedIn, true);
+        notifyListeners();
+        return true;
+      }
+      return false;
+    } catch (e) {
+      debugPrint('Registration error: $e');
+      rethrow; // Rethrow to show error message in UI if needed
+    }
+  }
+
   Future<void> logout() async {
     await _auth.signOut();
     _adminLoggedIn = false;

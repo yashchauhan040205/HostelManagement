@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/hostel_repository.dart';
 import 'home_screen.dart';
+import 'registration_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key, required this.repo});
@@ -76,13 +77,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           style: Theme.of(context).textTheme.headlineSmall
                               ?.copyWith(fontWeight: FontWeight.w800),
                         ),
-                        const SizedBox(height: 6),
-                        Text(
-                          'Admin login',
-                          textAlign: TextAlign.center,
-                          style: Theme.of(context).textTheme.bodyMedium
-                              ?.copyWith(color: Theme.of(context).hintColor),
-                        ),
+
                         const SizedBox(height: 16),
                         TextFormField(
                           controller: _username,
@@ -126,12 +121,18 @@ class _LoginScreenState extends State<LoginScreen> {
                                 )
                               : const Text('Login'),
                         ),
-                        const SizedBox(height: 10),
-                        Text(
-                          'Default: admin / admin123',
-                          textAlign: TextAlign.center,
-                          style: Theme.of(context).textTheme.labelMedium
-                              ?.copyWith(color: Theme.of(context).hintColor),
+                        const SizedBox(height: 16),
+                        TextButton(
+                          onPressed: () {
+                            Navigator.of(context).push(
+                              MaterialPageRoute(
+                                builder: (_) => RegistrationScreen(
+                                  repo: widget.repo,
+                                ),
+                              ),
+                            );
+                          },
+                          child: const Text('Register new admin'),
                         ),
                       ],
                     ),
