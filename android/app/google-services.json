@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "769268755450",
+    "project_id": "hostelmanager-123",
+    "storage_bucket": "hostelmanager-123.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:769268755450:android:fb3e9e770e9c0c7cec9243",
+        "android_client_info": {
+          "package_name": "com.example.hostelmanager"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDrm7w84TJsHgt1XR1PF0Or9TpukRuQ730"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
